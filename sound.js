@@ -37,8 +37,9 @@ window.SOUND = (function () {
     ctx = new AC();
     sfx = ctx.createGain(); sfx.gain.value = 0.8; sfx.connect(ctx.destination);
   }
+  const isPro = () => document.documentElement.classList.contains('pro');
   async function play() {
-    if (on || muted) return on;
+    if (on || muted || isPro()) return on;
     try {
       await audio.play();
       on = true;
@@ -83,6 +84,7 @@ window.SOUND = (function () {
   }
   return {
     start: play,
+    stop() { if (on) pause(); },
     isOn: () => on,
     tick() { blip(1320, 0.09, 0.02); },
     chime() { blip(880, 1.4, 0.025); setTimeout(() => blip(1318.5, 1.6, 0.018), 90); },

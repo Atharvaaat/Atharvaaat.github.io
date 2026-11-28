@@ -37,13 +37,41 @@
     el.innerHTML = '<h3 class="blk" data-k="words">' + esc(g.h) + '</h3><ul class="blk">' + g.items.map(it => '<li>' + (it[1] ? '<button type="button" data-open="' + it[1] + '">' + esc(it[0]) + '</button>' : esc(it[0])) + '</li>').join('') + '</ul>';
     inst.appendChild(el);
   });
-  const cfg = window.CONFIG || {};
-  const links = [];
-  if (cfg.email) links.push('<li>' + esc(cfg.email) + '</li>');
-  if (cfg.linkedin) links.push('<li><a href="' + esc(cfg.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></li>');
-  if (cfg.github) links.push('<li><a href="' + esc(cfg.github) + '" target="_blank" rel="noopener">GitHub</a></li>');
-  if (cfg.resume) links.push('<li><a href="' + esc(cfg.resume) + '" target="_blank" rel="noopener">R\u00E9sum\u00E9</a></li>');
-  $('#contact').innerHTML = links.length ? links.join('') : '<li class="todo">Email, LinkedIn and GitHub appear here once they are set in CONFIG at the top of the page.</li>';
+  const projList = $('#projectList');
+  (A.PROJECTS || []).forEach((p, i) => {
+    const el = document.createElement('article');
+    el.className = 'proj' + (p.wip ? ' wip' : '');
+    el.id = 'p-' + p.id;
+    el.setAttribute('data-unit', p.name);
+    const url = 'https://github.com/' + p.repo;
+    el.innerHTML =
+      '<div class="proj-meta">' +
+        '<p class="proj-no blk">' + String(i + 1).padStart(2, '0') + '</p>' +
+        '<h3 class="blk" data-k="words">' + esc(p.name) + '</h3>' +
+        '<a class="proj-repo blk" data-k="pop" href="' + url + '" target="_blank" rel="noopener">' + esc(p.repo) + ' <span aria-hidden="true">\u2197</span></a>' +
+        (p.stack.length ? '<ul class="proj-stack blk">' + p.stack.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
+      '</div>' +
+      '<div class="proj-body">' +
+        '<p class="proj-tag blk" data-k="words">' + esc(p.tagline) + '</p>' +
+        '<div class="proj-cols">' +
+          '<section class="blk"><h4>Why I built it</h4><p>' + esc(p.why) + '</p></section>' +
+          (p.how ? '<section class="blk"><h4>How it works</h4><p>' + esc(p.how) + '</p></section>' : '') +
+        '</div>' +
+        (p.points.length ? '<ul class="plate-points">' + p.points.map(t => '<li class="blk">' + esc(t) + '</li>').join('') + '</ul>' : '') +
+        (p.dims.length ? '<div class="plate-links">' + p.dims.map(id => { const d = A.DIMS.find(x => x.id === id); return d ? '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '"><i>\u25C6</i> ' + esc(d.short) + '</button>' : ''; }).join('') + '</div>' : '') +
+      '</div>';
+    projList.appendChild(el);
+  });
+
+  const C = A.CONTACT || {};
+  const cItem = (k, label, value, href) => '<li><span class="c-k">' + k + '</span>' +
+    (href ? '<a href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(label) + '</a>' : '<span class="c-v">' + esc(label) + '</span>') +
+    (value ? '<button class="copy" type="button" data-copy="' + esc(value) + '">Copy</button>' : '') + '</li>';
+  $('#contact').innerHTML =
+    cItem('Email', C.email, C.email, 'mailto:' + C.email) +
+    cItem('Phone', C.phone, C.phone, 'tel:' + C.phoneHref) +
+    cItem('LinkedIn', C.linkedinLabel, '', C.linkedin) +
+    cItem('GitHub', C.githubLabel, '', C.github);
   (function bits() {
     let s = '';
     for (let r = 0; r < 40; r++) { let l = ''; for (let c = 0; c < 160; c++) l += Math.random() < 0.5 ? '0' : '1'; s += l + '\n'; }
@@ -410,8 +438,19 @@
     endOpening();
   });
 
+  /* Lets the professional view stop the opening and hand back a finished page. */
+  window.INTRO = {
+    skip() { if (openingDone) return; skipped = true; skipHooks.forEach(f => f()); endOpening(); },
+    finish: finishAll
+  };
+
   /* ---------- start ---------- */
-  if (!SWARM) {
+  if (root.classList.contains('pro')) {
+    $('#opening').hidden = true;
+    $('#skip').hidden = true;
+    skipped = true;
+    endOpening();
+  } else if (!SWARM) {
     root.classList.add('reduced');
     $('#opening').hidden = true;
     $('#skip').hidden = true;
