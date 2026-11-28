@@ -455,6 +455,17 @@ html.pro .blk{opacity:1!important}
 .pv-back{background:none;border:0;border-bottom:1px solid var(--ink);padding:3px 0;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 @media (max-width:640px){.pv{padding-block:76px 48px}.pv-sec{grid-template-columns:minmax(0,1fr);gap:12px}.pv-skills{grid-template-columns:minmax(0,1fr)}}
 
+/* view transition */
+.vt{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;pointer-events:all;
+  background-image:repeating-linear-gradient(0deg,rgba(236,231,220,.06) 0 1px,transparent 1px 28px)}
+.vt-in{text-align:center;display:grid;gap:12px;justify-items:center;animation:vtIn .5s .25s both}
+.vt-k{margin:0;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bone-2)}
+.vt-t{margin:0;font:400 clamp(34px,5vw,60px)/1 var(--f-display);color:var(--paper)}
+.vt-line{display:block;height:1px;width:0;background:var(--ochre);animation:vtLine .7s .3s cubic-bezier(.6,0,.2,1) forwards}
+.vt.to-full .vt-line{background:var(--moss)}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vtLine{to{width:min(240px,50vw)}}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }

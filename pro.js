@@ -64,7 +64,29 @@
     $('#pro').hidden = !on;
     document.title = on ? 'Atharva Takle \u00B7 AI Engineer' : 'Atharva Takle';
   }
+  /* A ruled sheet wipes across the screen, the view swaps under it, and it carries on off the other edge. */
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
   function set(on) {
+    if (on === root.classList.contains('pro') || busy) return;
+    if (RM || !document.body.animate) { swap(on); return; }
+    busy = true;
+    const vt = document.createElement('div');
+    vt.className = 'vt' + (on ? ' to-pro' : ' to-full');
+    vt.setAttribute('aria-hidden', 'true');
+    vt.innerHTML = '<div class="vt-in"><p class="vt-k">' + (on ? 'switching to' : 'returning to') + '</p><p class="vt-t">' + (on ? 'Professional view' : 'The full experience') + '</p><i class="vt-line"></i></div>';
+    document.body.appendChild(vt);
+    const from = on ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+    const out = on ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+    const E = 'cubic-bezier(.7,0,.25,1)';
+    vt.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: E, fill: 'forwards' }).finished.then(() => {
+      swap(on);
+      return new Promise(r => setTimeout(r, 380));
+    }).then(() => vt.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: out }], { duration: 620, easing: E, fill: 'forwards' }).finished)
+      .then(() => { vt.remove(); busy = false; })
+      .catch(() => { vt.remove(); busy = false; swap(on); });
+  }
+  function swap(on) {
     if (on === root.classList.contains('pro')) return;
     try { localStorage.setItem(KEY, on ? 'pro' : 'full'); } catch (e) {}
     if (on) {
