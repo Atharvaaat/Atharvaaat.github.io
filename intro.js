@@ -10,7 +10,7 @@
   const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const COLORS = ['#4D6A47', '#9E5236', '#42586A', '#A97E2C', '#6B5E4A', '#5C7A6E', '#8A6A3C'];
+  const COLORS = ['#173F73', '#2E6BB0', '#0D2546', '#3C7DD9', '#1F5A99', '#4F6E96', '#24508A'];
   const ROLES = ['layout', 'type', 'copy', 'draw', 'data', 'grid', 'style', 'links', 'motion'];
 
   /* ---------- content ---------- */
@@ -25,7 +25,7 @@
         '<ul class="plate-tech blk">' + p.tech.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
         '<p class="blk">' + esc(p.desc) + '</p>' +
         '<ul class="plate-points">' + p.points.map(t => '<li class="blk">' + esc(t) + '</li>').join('') + '</ul>' +
-        '<div class="plate-links">' + p.open.map(id => { const d = A.DIMS.find(x => x.id === id); return '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '"><i>\u25C6</i> ' + esc(d.short) + '</button>'; }).join('') + '</div>' +
+        '<div class="plate-links">' + p.open.map(id => { const d = A.DIMS.find(x => x.id === id); return '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '">' + esc(d.short) + '</button>'; }).join('') + '</div>' +
       '</div>' +
       '<figure class="plate-fig blk" data-k="fig">' + p.svg + '</figure>';
     plates.appendChild(el);
@@ -48,7 +48,7 @@
       '<div class="proj-meta">' +
         '<p class="proj-no blk">' + String(i + 1).padStart(2, '0') + '</p>' +
         '<h3 class="blk" data-k="words">' + esc(p.name) + '</h3>' +
-        '<a class="proj-repo blk" data-k="pop" href="' + url + '" target="_blank" rel="noopener">' + esc(p.repo) + ' <span aria-hidden="true">\u2197</span></a>' +
+        '<a class="proj-repo blk" data-k="pop" href="' + url + '" target="_blank" rel="noopener">' + esc(p.repo) + '</a>' +
         (p.stack.length ? '<ul class="proj-stack blk">' + p.stack.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
       '</div>' +
       '<div class="proj-body">' +
@@ -58,7 +58,7 @@
           (p.how ? '<section class="blk"><h4>How it works</h4><p>' + esc(p.how) + '</p></section>' : '') +
         '</div>' +
         (p.points.length ? '<ul class="plate-points">' + p.points.map(t => '<li class="blk">' + esc(t) + '</li>').join('') + '</ul>' : '') +
-        (p.dims.length ? '<div class="plate-links">' + p.dims.map(id => { const d = A.DIMS.find(x => x.id === id); return d ? '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '"><i>\u25C6</i> ' + esc(d.short) + '</button>' : ''; }).join('') + '</div>' : '') +
+        (p.dims.length ? '<div class="plate-links">' + p.dims.map(id => { const d = A.DIMS.find(x => x.id === id); return d ? '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '">' + esc(d.short) + '</button>' : ''; }).join('') + '</div>' : '') +
       '</div>';
     projList.appendChild(el);
   });
@@ -135,7 +135,7 @@
     const f = now => { const t = Math.min(1, (now - t0) / dur); fn(ease(t), t); if (t < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
-  const ARROW = c => '<svg viewBox="0 0 22 26"><path d="M3 2.5 L3 21 L7.8 16.6 L11.2 23.8 L14.4 22.4 L11 15.3 L17.6 15.3 Z" fill="' + c + '" stroke="#F5F0E5" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const ARROW = c => '<svg viewBox="0 0 22 26"><path d="M3 2.5 L3 21 L7.8 16.6 L11.2 23.8 L14.4 22.4 L11 15.3 L17.6 15.3 Z" fill="' + c + '" stroke="#F4F6F3" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   class Agent {
     constructor(x, y) {
       this.id = ++SEQ;
@@ -283,7 +283,7 @@
     if (busy.size) {
       const [name, p] = Array.from(busy.entries()).pop();
       st.classList.add('busy');
-      stText.textContent = ACTIVE + ' agents \u00B7 building ' + name + ' \u00B7 ' + p[0] + '/' + p[1];
+      stText.textContent = ACTIVE + ' agents building ' + name + ', ' + p[0] + ' of ' + p[1];
     } else {
       st.classList.remove('busy');
       stText.textContent = lastMsg;
@@ -378,8 +378,8 @@
     $('#pcaret').classList.add('off');
     const lines = [
       'parsing question',
-      'resolving identity \u00B7 <b>1 match</b>',
-      '<b>Atharva Takle</b> \u00B7 AI engineer \u00B7 India',
+      'resolving identity: <b>1 match</b>',
+      '<b>Atharva Takle</b>, AI engineer, India',
       'dispatching <b>agents</b> to build the answer'
     ];
     for (const l of lines) { log(l); await sleep(520); if (skipped) return; }
