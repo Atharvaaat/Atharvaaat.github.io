@@ -19,7 +19,7 @@
   const work = A.PLATES.map(p =>
     '<article class="pv-item">' +
       '<h3>' + esc(p.title) + '</h3>' +
-      '<p class="pv-tech">' + p.tech.map(esc).join(' \u00B7 ') + '</p>' +
+      '<p class="pv-tech">' + p.tech.map(esc).join(', ') + '</p>' +
       '<p>' + esc(p.desc) + '</p>' +
       '<ul>' + p.points.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
     '</article>').join('');
@@ -28,8 +28,8 @@
     const url = 'https://github.com/' + p.repo;
     if (p.wip) return '<article class="pv-item pv-wip"><h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><p>' + esc(p.why) + '</p></article>';
     return '<article class="pv-item">' +
-      '<h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(p.name) + ' <span aria-hidden="true">\u2197</span></a></h3>' +
-      '<p class="pv-tech">' + p.stack.map(esc).join(' \u00B7 ') + '</p>' +
+      '<h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3>' +
+      '<p class="pv-tech">' + p.stack.map(esc).join(', ') + '</p>' +
       '<p class="pv-tag">' + esc(p.tagline) + '</p>' +
       '<p>' + esc(p.why) + '</p>' +
       '<p>' + esc(p.how) + '</p>' +
@@ -43,7 +43,7 @@
     '<div class="pv">' +
       '<header class="pv-head">' +
         '<h1>' + esc(P.name) + '</h1>' +
-        '<p class="pv-role">' + esc(P.role) + ' \u00B7 ' + P.focus.map(esc).join(' \u00B7 ') + '</p>' +
+        '<p class="pv-role">' + esc(P.role) + ' working on ' + P.focus.slice(0, -1).map(esc).join(', ') + ' and ' + esc(P.focus[P.focus.length - 1]) + '</p>' +
         '<p class="pv-loc">' + esc(P.location) + '</p>' +
         contact +
       '</header>' +
@@ -51,8 +51,8 @@
       '<section class="pv-sec"><h2>Selected work</h2><div class="pv-body">' + work + '</div></section>' +
       '<section class="pv-sec"><h2>Projects</h2><div class="pv-body">' + projects + '</div></section>' +
       '<section class="pv-sec"><h2>Skills</h2><div class="pv-body pv-skills">' + skills + '</div></section>' +
-      '<section class="pv-sec"><h2>Interests</h2><div class="pv-body"><p>' + P.interests.map(esc).join(' \u00B7 ') + '</p></div></section>' +
-      '<footer class="pv-foot"><p>Atharva Takle \u00B7 ' + esc(C.email) + ' \u00B7 ' + esc(C.phone) + '</p>' +
+      '<section class="pv-sec"><h2>Interests</h2><div class="pv-body"><p>' + P.interests.map(esc).join(', ') + '</p></div></section>' +
+      '<footer class="pv-foot"><p>' + esc(C.email) + '<br>' + esc(C.phone) + '</p>' +
         '<button class="pv-back" type="button" data-pro-off>Switch to the full experience</button></footer>' +
     '</div>';
 
@@ -62,7 +62,7 @@
     const on = root.classList.contains('pro');
     tg.setAttribute('aria-pressed', on ? 'true' : 'false');
     $('#pro').hidden = !on;
-    document.title = on ? 'Atharva Takle \u00B7 AI Engineer' : 'Atharva Takle';
+    document.title = on ? 'Atharva Takle, AI engineer' : 'Atharva Takle';
   }
   /* A ruled sheet wipes across the screen, the view swaps under it, and it carries on off the other edge. */
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,7 +74,7 @@
     const vt = document.createElement('div');
     vt.className = 'vt' + (on ? ' to-pro' : ' to-full');
     vt.setAttribute('aria-hidden', 'true');
-    vt.innerHTML = '<div class="vt-in"><p class="vt-k">' + (on ? 'switching to' : 'returning to') + '</p><p class="vt-t">' + (on ? 'Professional view' : 'The full experience') + '</p><i class="vt-line"></i></div>';
+    vt.innerHTML = '<div class="vt-in"><p class="vt-k">' + (on ? 'Switching to' : 'Returning to') + '</p><p class="vt-t">' + (on ? 'Professional view' : 'The full experience') + '</p><i class="vt-line"></i></div>';
     document.body.appendChild(vt);
     const from = on ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
     const out = on ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';

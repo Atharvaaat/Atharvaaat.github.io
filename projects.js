@@ -107,8 +107,8 @@ window.ATHARVA.PROJECTS = [
 
 window.ATHARVA.PROFILE = {
   name: 'Atharva Takle',
-  role: 'AI Engineer',
-  focus: ['Agentic AI', 'LLM Infrastructure', 'Distributed Systems'],
+  role: 'AI engineer',
+  focus: ['agentic AI', 'LLM infrastructure', 'distributed systems'],
   location: 'India',
   summary: [
     'I\u2019m an AI engineer specialising in agentic AI systems, LLM infrastructure, distributed computing and cloud-native architecture.',
