@@ -3,11 +3,11 @@ window.ATHARVA = (function () {
   'use strict';
 
   const CLUSTERS = {
-    agents:     { name: 'Agents',          color: '#9DB287', ground: '#161C16', panel: '#1D241C', panel2: '#232B21' },
-    knowledge:  { name: 'Knowledge',       color: '#D7A853', ground: '#1D1912', panel: '#251F17', panel2: '#2C261C' },
-    infra:      { name: 'Infrastructure',  color: '#95AFC2', ground: '#14191D', panel: '#1A2026', panel2: '#20272E' },
-    trust:      { name: 'Gateway & Trust', color: '#D58A68', ground: '#1E1612', panel: '#261C17', panel2: '#2D221C' },
-    foundation: { name: 'Foundation',      color: '#E6DCC6', ground: '#191815', panel: '#21201C', panel2: '#282722' }
+    agents:     { name: 'Agents',          color: '#D8E15A', ground: '#0D2546', panel: '#12305A', panel2: '#173968' },
+    knowledge:  { name: 'Knowledge',       color: '#8FD3E8', ground: '#0C2343', panel: '#112D55', panel2: '#163663' },
+    infra:      { name: 'Infrastructure',  color: '#AAB8FF', ground: '#0E2449', panel: '#132E5B', panel2: '#183769' },
+    trust:      { name: 'Gateway & Trust', color: '#FF9C8A', ground: '#10233F', panel: '#152C4E', panel2: '#1A355C' },
+    foundation: { name: 'Foundation',      color: '#EAF0F6', ground: '#0D2546', panel: '#12305A', panel2: '#173968' }
   };
 
   const DIMS = [

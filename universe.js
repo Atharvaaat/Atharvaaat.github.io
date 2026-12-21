@@ -4,7 +4,7 @@ window.UNIVERSE = (function () {
   const A = window.ATHARVA, V = window.ATHARVA_VIZ, SND = window.SOUND;
   const $ = s => document.querySelector(s);
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NIGHT = 0x181A16, BONE = 0xE9E2D2;
+  const NIGHT = 0x0D2546, BONE = 0xEAF0F6;
   const uni = $('#uni'), cv = $('#uniCanvas'), lblLayer = $('#uniLabels'), thr = $('#thr');
   const dim = $('#dim'), dimBody = $('#dimBody'), rel = $('#rel');
   const byId = {};
@@ -46,7 +46,7 @@ window.UNIVERSE = (function () {
     cur = { theta: 0.5, phi: OVER.phi, r: OVER.r, target: OVER.target.clone() };
     goal = { theta: 0.5, phi: OVER.phi, r: OVER.r, target: OVER.target.clone() };
 
-    const grid = new THREE.PolarGridHelper(54, 24, 9, 128, 0x6E6B60, 0x34352E);
+    const grid = new THREE.PolarGridHelper(54, 24, 9, 128, 0x5C7598, 0x1D3A63);
     grid.position.set(1, -15, 3.5);
     grid.material.transparent = true; grid.material.opacity = 0.32;
     scene.add(grid);
@@ -61,7 +61,7 @@ window.UNIVERSE = (function () {
     const glyphTex = ['0', '1'].map(ch => {
       const c = document.createElement('canvas'); c.width = c.height = 64;
       const g = c.getContext('2d');
-      g.fillStyle = '#E9E2D2'; g.font = '500 44px "IBM Plex Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#EAF0F6'; g.font = '500 44px "IBM Plex Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(ch, 32, 34);
       return new THREE.CanvasTexture(c);
     });
@@ -132,9 +132,9 @@ window.UNIVERSE = (function () {
     pulseGeo = new THREE.BufferGeometry();
     pulseGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
     EDGES.forEach((e, i) => [0, 1].forEach(k => pulses.push({ e, t: Math.random(), v: (0.05 + Math.random() * 0.06) * (k ? -1 : 1) })));
-    const pts = new THREE.Points(pulseGeo, new THREE.PointsMaterial({ size: 0.42, map: dotTex, color: 0xE8D2A0, transparent: true, opacity: 0.8, depthWrite: false }));
+    const pts = new THREE.Points(pulseGeo, new THREE.PointsMaterial({ size: 0.42, map: dotTex, color: 0xD8E15A, transparent: true, opacity: 0.8, depthWrite: false }));
     scene.add(pts);
-    comet = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0xF3E6C8, transparent: true, opacity: 0, depthWrite: false }));
+    comet = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0xF0F5C4, transparent: true, opacity: 0, depthWrite: false }));
     comet.scale.setScalar(1.3);
     scene.add(comet);
 
@@ -203,7 +203,7 @@ window.UNIVERSE = (function () {
       const target = isT ? 0.9 : touch ? 0.6 : nb ? 0.05 : 0.15;
       e.op += (target - e.op) * Math.min(1, dt * 6);
       e.mat.opacity = e.op;
-      e.mat.color.set(isT || touch ? (NODES[focus] ? NODES[focus].color : '#E9E2D2') : '#E9E2D2');
+      e.mat.color.set(isT || touch ? (NODES[focus] ? NODES[focus].color : '#EAF0F6') : '#EAF0F6');
     });
     const arr = pulseGeo.attributes.position.array;
     pulses.forEach((p, i) => {
@@ -321,7 +321,7 @@ window.UNIVERSE = (function () {
         else if (!idx.hidden) { idx.hidden = true; ib.setAttribute('aria-expanded', 'false'); }
       }
     });
-    if (window.matchMedia('(hover: none)').matches) $('#uHelp').textContent = 'Drag to turn \u00B7 Pinch to zoom \u00B7 Tap a name to enter';
+    if (window.matchMedia('(hover: none)').matches) $('#uHelp').textContent = 'Drag to turn, pinch to zoom, tap a name to enter';
   }
 
   /* ---------- camera moves ---------- */
@@ -388,7 +388,7 @@ window.UNIVERSE = (function () {
           '<section><h3>' + (d.built ? 'What I built with it' : 'Where it fits') + '</h3><p>' + esc(d.built || d.fits) + '</p></section>' +
           '<section><h3>Connected dimensions</h3><ul class="dim-links">' + links.map(l => {
             const t = byId[l.id], tc = A.CLUSTERS[t.cluster];
-            return '<li><button type="button" data-go="' + l.id + '" style="--c:' + tc.color + '"><b><i>\u25C6</i>' + esc(t.title) + ' <span aria-hidden="true">\u2192</span></b><span>' + esc(l.text) + '</span></button></li>';
+            return '<li><button type="button" data-go="' + l.id + '" style="--c:' + tc.color + '"><b><i>\u25C6</i>' + esc(t.title) + '</b><span>' + esc(l.text) + '</span></button></li>';
           }).join('') + '</ul></section>' +
         '</div>' +
       '</div>';
@@ -505,7 +505,7 @@ window.UNIVERSE = (function () {
         const t = now - t0;
         ctx.clearRect(0, 0, w, h);
         const a = clamp((t - 100) / 1300, 0, 1), ae = ease(a);
-        ctx.fillStyle = 'rgba(24,26,22,' + ae + ')';
+        ctx.fillStyle = 'rgba(13,37,70,' + ae + ')';
         ctx.fillRect(0, 0, w, h);
         ctx.font = '500 14px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -520,7 +520,7 @@ window.UNIVERSE = (function () {
               if (y < -rowH || y > h + rowH) continue;
               const ch = ((Math.floor(t / 110) + k * 7 + ci * 3 + Math.floor(c.seed)) % 2) ? '1' : '0';
               ctx.globalAlpha = rainAlpha * (1 - k / c.len) * (k === 0 ? 1 : 0.75);
-              ctx.fillStyle = k === 0 ? (ae > 0.5 ? '#D7A853' : '#4D6A47') : col;
+              ctx.fillStyle = k === 0 ? (ae > 0.5 ? '#D8E15A' : '#6FA3DD') : col;
               ctx.fillText(ch, c.x, y);
             }
           });
@@ -568,7 +568,7 @@ window.UNIVERSE = (function () {
           const per = parts.length / targets.length;
           if (t > RAIN + CONV * 0.6) {
             const lt = clamp((t - RAIN - CONV * 0.6) / LINES, 0, 1);
-            ctx.strokeStyle = 'rgba(233,226,210,' + (0.22 * Math.min(1, lt * 2)).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(234,240,246,' + (0.22 * Math.min(1, lt * 2)).toFixed(3) + ')';
             ctx.lineWidth = 1;
             links.forEach(([i, j]) => {
               const p = targets[i], q = targets[j];
@@ -645,7 +645,7 @@ window.UNIVERSE = (function () {
     const n = $('#bandBits');
     const p = document.createElement('p');
     p.className = 'band-p';
-    p.style.cssText = 'grid-column:1/-1;color:#D7A853';
+    p.style.cssText = 'grid-column:1/-1;color:#D8E15A';
     p.textContent = 'This browser could not start 3D graphics, so the universe cannot open here.';
     const g = $('#threshold .sec-grid');
     if (g && !g.querySelector('.nogl')) { p.classList.add('nogl'); g.appendChild(p); }
