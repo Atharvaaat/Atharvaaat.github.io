@@ -17,7 +17,7 @@ window.SOUND = (function () {
     const from = audio.volume, t0 = performance.now();
     return new Promise(res => {
       const f = now => {
-        const t = Math.min(1, (now - t0) / ms);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
         try { audio.volume = Math.max(0, Math.min(1, from + (v - from) * t)); } catch (e) {}
         if (t < 1) fadeRaf = requestAnimationFrame(f); else res();
       };
