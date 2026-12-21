@@ -3,11 +3,11 @@ window.ATHARVA = (function () {
   'use strict';
 
   const CLUSTERS = {
-    agents:     { name: 'Agents',          color: '#D8E15A', ground: '#0D2546', panel: '#12305A', panel2: '#173968' },
-    knowledge:  { name: 'Knowledge',       color: '#8FD3E8', ground: '#0C2343', panel: '#112D55', panel2: '#163663' },
-    infra:      { name: 'Infrastructure',  color: '#AAB8FF', ground: '#0E2449', panel: '#132E5B', panel2: '#183769' },
-    trust:      { name: 'Gateway & Trust', color: '#FF9C8A', ground: '#10233F', panel: '#152C4E', panel2: '#1A355C' },
-    foundation: { name: 'Foundation',      color: '#EAF0F6', ground: '#0D2546', panel: '#12305A', panel2: '#173968' }
+    agents:     { name: 'Agents',          color: '#FFB84D', soft: 'rgba(255,184,77,.16)',  panel: '#1D1226', panel2: '#33203A' },
+    knowledge:  { name: 'Knowledge',       color: '#5CE1D0', soft: 'rgba(92,225,208,.15)',  panel: '#0C1B2E', panel2: '#163349' },
+    infra:      { name: 'Infrastructure',  color: '#A3B0FF', soft: 'rgba(163,176,255,.16)', panel: '#14143A', panel2: '#252659' },
+    trust:      { name: 'Gateway & Trust', color: '#FF8674', soft: 'rgba(255,134,116,.16)', panel: '#220F26', panel2: '#3C1C38' },
+    foundation: { name: 'Foundation',      color: '#C9F07A', soft: 'rgba(201,240,122,.14)', panel: '#0E1F27', panel2: '#1B3839' }
   };
 
   const DIMS = [
@@ -709,7 +709,7 @@ window.ATHARVA = (function () {
         '<rect class="draw soft" x="126" y="45" width="70" height="30"/>' +
         '<circle class="draw soft" cx="280" cy="110" r="24"/><circle class="draw" cx="280" cy="110" r="32" style="stroke-opacity:.35"/>' +
         '<path class="draw" d="M67 60 H126"/><path class="draw" d="M196 66 L252 98"/><path class="draw" d="M67 160 L250 118"/>' +
-        '<text class="t" x="96" y="52" text-anchor="middle">member</text><text class="t" x="236" y="72" text-anchor="middle">editor</text><text class="t" x="150" y="152" text-anchor="middle">viewer</text>' +
+        '<text class="t" x="96" y="52" text-anchor="middle">member</text><text class="t" x="236" y="72" text-anchor="middle">editor</text><text class="t h" x="150" y="156" text-anchor="middle">viewer</text>' +
         '<text class="t" x="54" y="90" text-anchor="middle">alice</text><text class="t" x="54" y="194" text-anchor="middle">bob</text><text class="t" x="161" y="64" text-anchor="middle">team</text><text class="t" x="280" y="114" text-anchor="middle">agent</text>' +
         '<text class="t" x="280" y="164" text-anchor="middle">execute \u00B7 view \u00B7 edit</text><text class="t" x="280" y="180" text-anchor="middle">delete \u00B7 manage</text></svg>'
     },
@@ -729,7 +729,7 @@ window.ATHARVA = (function () {
         '<rect class="draw soft" x="158" y="66" width="44" height="88"/><path class="draw" d="M180 78 V142"/>' +
         '<path class="draw" d="M202 110 C250 110 270 54 330 54"/><path class="draw" d="M202 110 H330"/><path class="draw" d="M202 110 C250 110 270 166 330 166"/>' +
         '<circle class="draw soft" cx="334" cy="54" r="5"/><circle class="draw soft" cx="334" cy="110" r="5"/><circle class="draw soft" cx="334" cy="166" r="5"/>' +
-        '<text class="t" x="322" y="40" text-anchor="end">openai-style</text><text class="t" x="322" y="98" text-anchor="end">anthropic-style</text><text class="t" x="322" y="186" text-anchor="end">local inference</text></svg>'
+        '<text class="t" x="322" y="40" text-anchor="end">openai-style</text><text class="t h" x="326" y="101" text-anchor="end">anthropic-style</text><text class="t" x="322" y="186" text-anchor="end">local inference</text></svg>'
     },
     {
       no: 'Plate IV', title: 'Distributed AI Agent Execution Infrastructure',

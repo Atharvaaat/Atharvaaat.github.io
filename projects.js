@@ -68,32 +68,33 @@ window.ATHARVA.PROJECTS = [
     name: 'karanjiOS',
     repo: 'Atharvaaat/karanjiOS',
     tagline: 'A complete desktop operating system that runs in a single HTML file.',
-    stack: ['JavaScript', 'HTML / CSS', 'IndexedDB', 'Web Audio', 'Canvas'],
+    stack: ['JavaScript', 'HTML / CSS', 'IndexedDB', 'WebRTC', 'Web Audio', 'Canvas'],
     why: 'I made karanjiOS as a birthday present for my friend Karan, and as an excuse to find out how much of an operating system can live in one file with no build step and no dependencies. Open it, or host it on GitHub Pages, and it boots.',
     how: 'Underneath the desktop is a Linux-style system: an inode filesystem stored in IndexedDB with owners, groups, rwx permissions, setuid, setgid and sticky bits, symlinks, /tmp and /dev/null. There are real /etc/passwd, /etc/group and /etc/shadow files with salted SHA-256 hashes, a sudo group and polkit-style password prompts in the GUI. The terminal is a bash-like shell with pipes, redirection, variables, command substitution, globs, if / for / while / case, functions, scripts and more than 130 commands.',
     points: [
       'A window manager with resizing from any edge, snapping and snap layouts, workspaces, Task View, Alt+Tab and a universal search launcher.',
       'Two desktop layouts, taskbar or dock with menu bar, plus themes, accent colours, wallpapers, login and lock screens and multiple user accounts.',
-      'Twenty-plus apps: file manager, code editor with live preview, a sandboxed browser, system monitor, media apps, paint, notes and a pseudo-3D racing game.',
+      'More than twenty apps: files, code editor, browser, system monitor, an AR camera, a serverless chat between nearby devices, and several games.',
       'Everything is stored locally in the browser, with backup and restore.'
     ],
+    live: 'https://atharvaaat.github.io/karanjiOS/',
     dims: []
   },
   {
     id: 'prodoc',
     name: 'ProDoc',
     repo: 'Atharvaaat/ProDoc',
-    tagline: 'Translate a PDF into another language without losing its layout.',
-    stack: ['Python', 'docTR OCR', 'pdf2image', 'Pillow', 'Googletrans', 'ReportLab', 'PyTorch'],
-    why: 'Translating a scanned or designed PDF usually means copying text out and losing everything that made the document readable: columns, headings, where things sit on the page. I wanted the translated document to look like the original, just in a different language.',
-    how: 'ProDoc renders each page to an image and runs docTR OCR to find every block of text and its exact position. Each block is translated, then written back into the same place on the page, and the pages are reassembled into a new PDF. Pages are processed in parallel, and the OCR model can run on a CUDA GPU for speed.',
+    tagline: 'Read, protect, translate and convert almost any document.',
+    stack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL / SQLite', 'OCR', 'Whisper', 'S3 / MinIO'],
+    why: 'Translating a scanned or designed PDF usually means copying the text out and losing everything that made it readable. ProDoc began as a fix for that one problem and grew into a platform, because the same documents also need to be read, checked for private details and converted.',
+    how: 'A document passes through engines that can be chained together: text extraction, classification, private-data detection, redaction, translation, visual analysis, transcription and conversion. Every engine writes to one shared document model that remembers the page and position of each word, so a translation goes back exactly where the original was. Originals are never modified; each step creates a new version.',
     points: [
-      'OCR-based, so it works on scanned documents as well as digital ones.',
-      'Keeps the formatting and positioning of text on every page.',
-      'Parallel page processing and optional GPU acceleration.',
-      'A simple CLI: input, output, source and target language.'
+      'Translation of PDFs and images that keeps the layout.',
+      'True redaction: the text underneath is removed, and the result is read again to verify that nothing leaked.',
+      'Ten ways to read a scanned page, from local open-source models to cloud services, all swappable.',
+      'Workflows with retries and batches, a visual builder and a REST API. Currently in alpha.'
     ],
-    dims: []
+    dims: ['python']
   },
   {
     id: 'autothesis',

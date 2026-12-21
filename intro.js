@@ -10,66 +10,68 @@
   const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const COLORS = ['#173F73', '#2E6BB0', '#0D2546', '#3C7DD9', '#1F5A99', '#4F6E96', '#24508A'];
+  const COLORS = ['#FFB84D', '#5CE1D0', '#A3B0FF', '#FF8674', '#C9F07A'];
   const ROLES = ['layout', 'type', 'copy', 'draw', 'data', 'grid', 'style', 'links', 'motion'];
 
   /* ---------- content ---------- */
+  const dimOf = id => A.DIMS.find(x => x.id === id);
+  const visit = id => '<button class="visit" type="button" data-open="' + id + '" style="--c:' + A.CLUSTERS[dimOf(id).cluster].color + '">' + U.thumbHtml(id) + '<span>' + esc(dimOf(id).short) + '</span></button>';
+  const ext = (href, label) => '<a class="ext" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+
+  $('#beliefs').innerHTML = [
+    ['Keep what you manage apart from what runs.', 'In my agent platform, registering an agent, running it and looking after it are separate services. Each can change, fail and grow without taking the others with it.', 'ray'],
+    ['Permission is a relationship, not a role.', 'Who may run, edit or delete an agent follows from how people, teams and things are connected. I check that at the door, on every request.', 'fga'],
+    ['Every model speaks a dialect. A gateway should understand them all.', 'My gateway work puts one language in front of many AI providers, and quietly moves to another when one of them fails.', 'llm'],
+    ['Agents should be able to introduce themselves.', 'I worked on adapters and a registry so that agents built elsewhere can find the ones on my platform and hand them work.', 'a2a']
+  ].map(b => '<article><h3>' + esc(b[0]) + '</h3><p>' + esc(b[1]) + '</p>' + visit(b[2]) + '</article>').join('');
+
   const plates = $('#plates');
-  A.PLATES.forEach(p => {
+  A.PLATES.forEach((p, i) => {
     const el = document.createElement('article');
     el.className = 'plate';
+    el.style.setProperty('--c', ['#FFB84D', '#FF8674', '#5CE1D0', '#A3B0FF'][i]);
     el.setAttribute('data-unit', p.title);
     el.innerHTML =
-      '<div class="plate-body">' +
-        '<h3 class="blk" data-k="words">' + esc(p.title) + '</h3>' +
-        '<ul class="plate-tech blk">' + p.tech.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
-        '<p class="blk">' + esc(p.desc) + '</p>' +
-        '<ul class="plate-points">' + p.points.map(t => '<li class="blk">' + esc(t) + '</li>').join('') + '</ul>' +
-        '<div class="plate-links">' + p.open.map(id => { const d = A.DIMS.find(x => x.id === id); return '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '">' + esc(d.short) + '</button>'; }).join('') + '</div>' +
-      '</div>' +
-      '<figure class="plate-fig blk" data-k="fig">' + p.svg + '</figure>';
+      '<figure class="plate-fig blk" data-k="fig">' + p.svg + '</figure>' +
+      '<div class="plate-body"><h3 class="blk" data-k="words">' + esc(p.title) + '</h3>' +
+        '<p class="plate-d">' + esc(p.desc) + '</p>' +
+        '<ul class="plate-points">' + p.points.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+        '<p class="tech">' + p.tech.map(esc).join(', ') + '</p>' +
+        '<div class="visits">' + p.open.map(visit).join('') + '</div></div>';
     plates.appendChild(el);
   });
-  const inst = $('#instrumentList');
-  A.INSTRUMENTS.forEach(g => {
-    const el = document.createElement('div');
-    el.className = 'inst';
-    el.innerHTML = '<h3 class="blk" data-k="words">' + esc(g.h) + '</h3><ul class="blk">' + g.items.map(it => '<li>' + (it[1] ? '<button type="button" data-open="' + it[1] + '">' + esc(it[0]) + '</button>' : esc(it[0])) + '</li>').join('') + '</ul>';
-    inst.appendChild(el);
-  });
-  const tlRow = (when, title, line, now) => '<li class="tl-row"><p class="tl-when blk">' + when + '</p><div class="tl-what"><h3 class="blk" data-k="words">' + esc(title) + '</h3>' + (now ? '' : '') + '<p class="blk">' + line + '</p></div></li>';
+  $('#gateRow').innerHTML = A.DIMS.map(d => '<li>' + visit(d.id) + '</li>').join('');
+  $('#instrumentList').innerHTML = A.INSTRUMENTS.map(g => '<div class="inst"><h3>' + esc(g.h) + '</h3><ul>' + g.items.map(it => '<li>' + (it[1] ? '<button type="button" data-open="' + it[1] + '">' + esc(it[0]) + '</button>' : esc(it[0])) + '</li>').join('') + '</ul></div>').join('');
+  const tlRow = (when, title, line) => '<li class="tl-row"><p class="tl-when">' + when + '</p><div class="tl-what"><h3>' + esc(title) + '</h3><p>' + line + '</p></div></li>';
   $('#pathBody').innerHTML =
     '<ol class="tl">' +
-      (A.EXPERIENCE || []).map(e => tlRow(esc(e.from) + ' \u2013 ' + esc(e.to), e.role, esc(e.org) + ', ' + esc(e.place) + '. ' + esc(e.kind) + '.' + (e.to === 'Present' ? '<span class="tl-now">Current role</span>' : ''))).join('') +
-      (A.EDUCATION || []).map(e => tlRow(esc(e.from) + ' \u2013 ' + esc(e.to), e.degree, esc(e.school) + '.')).join('') +
+      (A.EXPERIENCE || []).map(e => tlRow(esc(e.from) + ' to ' + esc(e.to === 'Present' ? 'now' : e.to), e.role, esc(e.org) + ', ' + esc(e.place) + '. ' + esc(e.kind) + '.')).join('') +
+      (A.EDUCATION || []).map(e => tlRow(esc(e.from) + ' to ' + esc(e.to), e.degree, esc(e.school) + '.')).join('') +
     '</ol>' +
-    '<h3 class="path-sub blk" data-k="words">Certifications</h3>' +
-    '<ul class="certs">' + (A.CERTS || []).map(c => '<li class="blk"><b>' + esc(c.name) + '</b><span>' + esc(c.issuer) + ', ' + esc(c.date) + (c.note ? '. ' + esc(c.note) : '') + '</span></li>').join('') + '</ul>';
+    '<h2 class="h-lg">Certifications</h2>' +
+    '<ul class="certs">' + (A.CERTS || []).map(c => '<li><b>' + esc(c.name) + '</b><span>' + esc(c.issuer) + ', ' + esc(c.date) + (c.note ? '. ' + esc(c.note) : '') + '</span></li>').join('') + '</ul>';
 
   const projList = $('#projectList');
-  (A.PROJECTS || []).forEach((p, i) => {
-    const el = document.createElement('article');
-    el.className = 'proj' + (p.wip ? ' wip' : '');
-    el.id = 'p-' + p.id;
-    el.setAttribute('data-unit', p.name);
+  (A.PROJECTS || []).forEach(p => {
     const url = 'https://github.com/' + p.repo;
-    el.innerHTML =
-      '<div class="proj-meta">' +
-        '<p class="proj-no blk">' + String(i + 1).padStart(2, '0') + '</p>' +
-        '<h3 class="blk" data-k="words">' + esc(p.name) + '</h3>' +
-        '<a class="proj-repo blk" data-k="pop" href="' + url + '" target="_blank" rel="noopener">' + esc(p.repo) + '</a>' +
-        (p.stack.length ? '<ul class="proj-stack blk">' + p.stack.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
-      '</div>' +
-      '<div class="proj-body">' +
-        '<p class="proj-tag blk" data-k="words">' + esc(p.tagline) + '</p>' +
-        '<div class="proj-cols">' +
-          '<section class="blk"><h4>Why I built it</h4><p>' + esc(p.why) + '</p></section>' +
-          (p.how ? '<section class="blk"><h4>How it works</h4><p>' + esc(p.how) + '</p></section>' : '') +
-        '</div>' +
-        (p.points.length ? '<ul class="plate-points">' + p.points.map(t => '<li class="blk">' + esc(t) + '</li>').join('') + '</ul>' : '') +
-        (p.dims.length ? '<div class="plate-links">' + p.dims.map(id => { const d = A.DIMS.find(x => x.id === id); return d ? '<button class="trace blk" data-k="pop" type="button" data-open="' + id + '">' + esc(d.short) + '</button>' : ''; }).join('') + '</div>' : '') +
+    const el = document.createElement('article');
+    el.id = 'p-' + p.id;
+    if (p.wip) {
+      el.className = 'proj-wip';
+      el.innerHTML = '<div class="wrap"><p><b>' + esc(p.name) + '</b> is still taking shape. ' + ext(url, 'Follow it on GitHub') + '</p></div>';
+      projList.appendChild(el); return;
+    }
+    el.className = 'proj proj-' + p.id;
+    el.innerHTML = '<div class="wrap proj-in">' +
+      '<div class="proj-t"><h3>' + esc(p.name) + '</h3><p class="proj-tag">' + esc(p.tagline) + '</p>' +
+        '<p class="proj-links">' + (p.live ? ext(p.live, 'Open it live') : '') + ext(url, 'Code on GitHub') + '</p></div>' +
+      '<div class="demo" aria-label="' + esc(p.name) + ' demonstration"></div>' +
+      '<div class="proj-x"><section><h4>Why I built it</h4><p>' + esc(p.why) + '</p></section>' +
+        '<details><summary>How it works</summary><p>' + esc(p.how) + '</p><ul>' + p.points.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><p class="tech">' + p.stack.map(esc).join(', ') + '</p></details></div>' +
       '</div>';
     projList.appendChild(el);
+    const d = window.DEMOS && window.DEMOS[p.id];
+    if (d) d(el.querySelector('.demo'));
   });
 
   const C = A.CONTACT || {};
@@ -82,17 +84,14 @@
     cItem('LinkedIn', C.linkedinLabel, '', C.linkedin) +
     cItem('GitHub', C.githubLabel, '', C.github) +
     cItem('R\u00E9sum\u00E9', 'Download PDF', '', A.RESUME || 'resume.pdf');
-  (function bits() {
-    let s = '';
-    for (let r = 0; r < 40; r++) { let l = ''; for (let c = 0; c < 160; c++) l += Math.random() < 0.5 ? '0' : '1'; s += l + '\n'; }
-    $('#bandBits').textContent = s;
-  })();
-
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]');
     if (o) { U.enter(o.getAttribute('data-open')); return; }
     if (e.target.closest('[data-enter]')) U.enter();
   });
+
+  const barEl = $('#bar');
+  window.addEventListener('scroll', () => barEl.classList.toggle('solid', window.scrollY > window.innerHeight * 0.7), { passive: true });
 
   /* ---------- prepare blocks ---------- */
   function splitWords(el) {
@@ -142,10 +141,10 @@
   const D = el => { const r = el.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height }; };
   const tw = (dur, fn) => new Promise(res => {
     const t0 = performance.now();
-    const f = now => { const t = Math.min(1, (now - t0) / dur); fn(ease(t), t); if (t < 1) requestAnimationFrame(f); else res(); };
+    const f = now => { const t = Math.max(0, Math.min(1, (now - t0) / dur)); fn(ease(t), t); if (t < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f);
   });
-  const ARROW = c => '<svg viewBox="0 0 22 26"><path d="M3 2.5 L3 21 L7.8 16.6 L11.2 23.8 L14.4 22.4 L11 15.3 L17.6 15.3 Z" fill="' + c + '" stroke="#F4F6F3" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const ARROW = c => '<svg viewBox="0 0 22 26"><path d="M3 2.5 L3 21 L7.8 16.6 L11.2 23.8 L14.4 22.4 L11 15.3 L17.6 15.3 Z" fill="' + c + '" stroke="#05040F" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   class Agent {
     constructor(x, y) {
       this.id = ++SEQ;
@@ -285,20 +284,8 @@
     return out;
   }
 
-  /* ---------- status line in the header ---------- */
-  const st = $('#swarmSt'), stText = st.querySelector('span');
   const busy = new Map();
-  let lastMsg = 'swarm idle';
-  function status() {
-    if (busy.size) {
-      const [name, p] = Array.from(busy.entries()).pop();
-      st.classList.add('busy');
-      stText.textContent = ACTIVE + ' agents building ' + name + ', ' + p[0] + ' of ' + p[1];
-    } else {
-      st.classList.remove('busy');
-      stText.textContent = lastMsg;
-    }
-  }
+  function status() {}
 
   /* ---------- building a unit ---------- */
   const built = new WeakSet();
@@ -334,7 +321,6 @@
     }));
     finishUnit(unit);
     busy.delete(name);
-    lastMsg = n + ' agents built ' + name + ' in ' + ((performance.now() - t0) / 1000).toFixed(1) + 's';
     status();
   }
 
@@ -354,16 +340,9 @@
   /* ---------- the question ---------- */
   let skipped = false, openingDone = false;
   const skipHooks = [];
-  const tlog = $('#tlog');
-  function log(html) {
-    const li = document.createElement('li');
-    li.innerHTML = html;
-    tlog.appendChild(li);
-    requestAnimationFrame(() => li.classList.add('on'));
-  }
   async function opening() {
     const spans = $$('#prompt [data-t]');
-    await sleep(600);
+    await sleep(350);
     for (const s of spans) {
       for (const ch of s.getAttribute('data-t')) {
         if (skipped) return;
@@ -379,27 +358,18 @@
       const kd = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
       window.addEventListener('keydown', kd);
       $('#send').addEventListener('click', go, { once: true });
-      setTimeout(go, 7000);
+      setTimeout(go, 1800);
       skipHooks.push(go);
     });
     if (skipped) return;
     SND.start();
     $('#askRow').classList.remove('on');
     $('#pcaret').classList.add('off');
-    const lines = [
-      'parsing question',
-      'resolving identity: <b>1 match</b>',
-      '<b>Atharva Takle</b>, AI engineer, India',
-      'dispatching <b>agents</b> to build the answer'
-    ];
-    for (const l of lines) { log(l); await sleep(520); if (skipped) return; }
-    await sleep(300);
+    await sleep(200);
     const qx = $$('#prompt .qx');
     qx.forEach(s => { s.style.maxWidth = s.offsetWidth + 'px'; });
     void document.body.offsetWidth;
     qx.forEach(s => { s.classList.add('gone'); s.style.maxWidth = '0px'; });
-    tlog.style.transition = 'opacity .6s';
-    tlog.style.opacity = '0';
     await sleep(1050);
     if (skipped) return;
 

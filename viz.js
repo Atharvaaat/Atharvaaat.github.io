@@ -46,7 +46,7 @@ window.ATHARVA_VIZ = (function () {
       const t0 = performance.now();
       (function f(now) {
         if (token && token.dead) return res();
-        const t = Math.min(1, (now - t0) / dur);
+        const t = Math.max(0, Math.min(1, (now - t0) / dur));
         fn(t);
         if (t < 1) requestAnimationFrame(f); else res();
       })(t0);
@@ -77,7 +77,11 @@ window.ATHARVA_VIZ = (function () {
     const ctr = H('div', 'vz-controls');
     const cap = H('div', 'vz-cap', '<span class="vz-n"></span><span class="vz-say" aria-live="polite"></span>');
     const info = H('div', 'vz-info');
-    box.append(stage, ctr, cap, info);
+    box.append(ctr, cap, stage, info);
+    let free = true;
+    stage.addEventListener('pointerdown', () => { free = false; }, { once: true });
+    /* on a phone the drawing is wider than the screen, so the view follows the action until the visitor takes over */
+    const follow = x => { if (free && stage.scrollWidth > stage.clientWidth + 8) stage.scrollTo({ left: x / w * stage.scrollWidth - stage.clientWidth / 2, behavior: RM ? 'auto' : 'smooth' }); };
     host.appendChild(box);
     const defs = S('defs', null, svg);
     const id = 'vz' + (++UID);
@@ -88,7 +92,7 @@ window.ATHARVA_VIZ = (function () {
     const sayEl = cap.querySelector('.vz-say'), nEl = cap.querySelector('.vz-n');
     const btns = [];
     return {
-      box, svg, ctr, cap, info, defs, w, h, hatch: 'url(#' + id + 'h)',
+      box, svg, ctr, cap, info, defs, w, h, follow, hatch: 'url(#' + id + 'h)',
       say(text, n) {
         sayEl.classList.remove('in');
         void sayEl.offsetWidth;
@@ -259,6 +263,7 @@ window.ATHARVA_VIZ = (function () {
       n.g.classList.add('hot');
       clearTimeout(n._ft);
       n._ft = setTimeout(() => n.g.classList.remove('hot'), ms || 700);
+      F.follow(n.x);
     }
     function mark(id, good) {
       const n = N[id];
