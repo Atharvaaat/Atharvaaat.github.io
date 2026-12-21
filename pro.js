@@ -14,7 +14,14 @@
       '<li><a href="tel:' + esc(C.phoneHref) + '">' + esc(C.phone) + '</a><button class="copy" type="button" data-copy="' + esc(C.phone) + '">Copy</button></li>' +
       '<li><a href="' + esc(C.linkedin) + '" target="_blank" rel="noopener">' + esc(C.linkedinLabel) + '</a></li>' +
       '<li><a href="' + esc(C.github) + '" target="_blank" rel="noopener">' + esc(C.githubLabel) + '</a></li>' +
+      '<li><a class="pv-cv" href="' + esc(A.RESUME || 'resume.pdf') + '" target="_blank" rel="noopener">Download r\u00E9sum\u00E9 (PDF)</a></li>' +
     '</ul>';
+
+  const exp = (A.EXPERIENCE || []).map(e =>
+    '<article class="pv-item pv-row"><p class="pv-when">' + esc(e.from) + ' \u2013 ' + esc(e.to) + '</p><div><h3>' + esc(e.role) + '</h3><p>' + esc(e.org) + ', ' + esc(e.place) + '. ' + esc(e.kind) + '.</p></div></article>').join('');
+  const edu = (A.EDUCATION || []).map(e =>
+    '<article class="pv-item pv-row"><p class="pv-when">' + esc(e.from) + ' \u2013 ' + esc(e.to) + '</p><div><h3>' + esc(e.degree) + '</h3><p>' + esc(e.school) + '</p></div></article>').join('');
+  const certs = '<ul class="pv-certs">' + (A.CERTS || []).map(c => '<li><b>' + esc(c.name) + '</b>, ' + esc(c.issuer) + ', ' + esc(c.date) + (c.note ? ' (' + esc(c.note.toLowerCase()) + ')' : '') + '</li>').join('') + '</ul>';
 
   const work = A.PLATES.map(p =>
     '<article class="pv-item">' +
@@ -48,9 +55,12 @@
         contact +
       '</header>' +
       '<section class="pv-sec"><h2>Summary</h2><div class="pv-body">' + P.summary.map(t => '<p>' + esc(t) + '</p>').join('') + '</div></section>' +
+      '<section class="pv-sec"><h2>Experience</h2><div class="pv-body">' + exp + '</div></section>' +
       '<section class="pv-sec"><h2>Selected work</h2><div class="pv-body">' + work + '</div></section>' +
       '<section class="pv-sec"><h2>Projects</h2><div class="pv-body">' + projects + '</div></section>' +
       '<section class="pv-sec"><h2>Skills</h2><div class="pv-body pv-skills">' + skills + '</div></section>' +
+      '<section class="pv-sec"><h2>Education</h2><div class="pv-body">' + edu + '</div></section>' +
+      '<section class="pv-sec"><h2>Certifications</h2><div class="pv-body">' + certs + '</div></section>' +
       '<section class="pv-sec"><h2>Interests</h2><div class="pv-body"><p>' + P.interests.map(esc).join(', ') + '</p></div></section>' +
       '<footer class="pv-foot"><p>' + esc(C.email) + '<br>' + esc(C.phone) + '</p>' +
         '<button class="pv-back" type="button" data-pro-off>Switch to the full experience</button></footer>' +

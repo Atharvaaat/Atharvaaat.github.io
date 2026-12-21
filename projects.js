@@ -11,6 +11,25 @@ window.ATHARVA.CONTACT = {
   linkedinLabel: 'linkedin.com/in/atharva-takle'
 };
 
+window.ATHARVA.RESUME = 'resume.pdf';
+
+window.ATHARVA.EXPERIENCE = [
+  { role: 'Associate Data Scientist', org: 'DSW (Data Science Wizards)', place: 'Thane, Maharashtra', kind: 'Full-time', from: 'Feb 2025', to: 'Present' },
+  { role: 'Data Science Intern', org: 'DSW (Data Science Wizards)', place: 'Thane, Maharashtra', kind: 'Internship, on-site', from: 'Jul 2024', to: 'Feb 2025' }
+];
+
+window.ATHARVA.EDUCATION = [
+  { degree: 'Bachelor of Engineering, Information Technology', school: 'A. P. Shah Institute of Technology, Thane', from: '2021', to: '2024' }
+];
+
+window.ATHARVA.CERTS = [
+  { name: 'Zero Trust Certified Associate (ZTCA)', issuer: 'Zscaler', date: 'Apr 2024', note: 'Valid until Apr 2027' },
+  { name: 'AWS Academy Graduate: Data Analytics', issuer: 'Amazon Web Services', date: 'Jun 2023' },
+  { name: 'AWS Academy Graduate: Cloud Architecting', issuer: 'Amazon Web Services', date: 'Oct 2022' },
+  { name: 'AWS Academy Graduate: Cloud Foundations', issuer: 'Amazon Web Services', date: 'Jun 2022' },
+  { name: 'CCNA: Introduction to Networks', issuer: 'Cisco', date: 'Apr 2022' }
+];
+
 window.ATHARVA.PROJECTS = [
   {
     id: 'aat-gateway',

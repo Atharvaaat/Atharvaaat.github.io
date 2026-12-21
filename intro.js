@@ -37,6 +37,15 @@
     el.innerHTML = '<h3 class="blk" data-k="words">' + esc(g.h) + '</h3><ul class="blk">' + g.items.map(it => '<li>' + (it[1] ? '<button type="button" data-open="' + it[1] + '">' + esc(it[0]) + '</button>' : esc(it[0])) + '</li>').join('') + '</ul>';
     inst.appendChild(el);
   });
+  const tlRow = (when, title, line, now) => '<li class="tl-row"><p class="tl-when blk">' + when + '</p><div class="tl-what"><h3 class="blk" data-k="words">' + esc(title) + '</h3>' + (now ? '' : '') + '<p class="blk">' + line + '</p></div></li>';
+  $('#pathBody').innerHTML =
+    '<ol class="tl">' +
+      (A.EXPERIENCE || []).map(e => tlRow(esc(e.from) + ' \u2013 ' + esc(e.to), e.role, esc(e.org) + ', ' + esc(e.place) + '. ' + esc(e.kind) + '.' + (e.to === 'Present' ? '<span class="tl-now">Current role</span>' : ''))).join('') +
+      (A.EDUCATION || []).map(e => tlRow(esc(e.from) + ' \u2013 ' + esc(e.to), e.degree, esc(e.school) + '.')).join('') +
+    '</ol>' +
+    '<h3 class="path-sub blk" data-k="words">Certifications</h3>' +
+    '<ul class="certs">' + (A.CERTS || []).map(c => '<li class="blk"><b>' + esc(c.name) + '</b><span>' + esc(c.issuer) + ', ' + esc(c.date) + (c.note ? '. ' + esc(c.note) : '') + '</span></li>').join('') + '</ul>';
+
   const projList = $('#projectList');
   (A.PROJECTS || []).forEach((p, i) => {
     const el = document.createElement('article');
@@ -71,7 +80,8 @@
     cItem('Email', C.email, C.email, 'mailto:' + C.email) +
     cItem('Phone', C.phone, C.phone, 'tel:' + C.phoneHref) +
     cItem('LinkedIn', C.linkedinLabel, '', C.linkedin) +
-    cItem('GitHub', C.githubLabel, '', C.github);
+    cItem('GitHub', C.githubLabel, '', C.github) +
+    cItem('R\u00E9sum\u00E9', 'Download PDF', '', A.RESUME || 'resume.pdf');
   (function bits() {
     let s = '';
     for (let r = 0; r < 40; r++) { let l = ''; for (let c = 0; c < 160; c++) l += Math.random() < 0.5 ? '0' : '1'; s += l + '\n'; }

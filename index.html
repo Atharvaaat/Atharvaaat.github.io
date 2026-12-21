@@ -614,6 +614,32 @@ html.swarm .hero-goal .wf{--c:var(--sens)}
 .vt-k{font-size:15px;color:var(--bone-2)}
 .vt-line{background:var(--sens)!important;height:3px}
 
+/* experience, education, certifications */
+.tl{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.tl-row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;padding-block:22px;border-top:1px solid var(--rule)}
+.tl-row:first-child{border-top:3px solid var(--prussian)}
+.tl-when{margin:0;font-size:15px;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-what h3{margin:0;font-weight:600;font-stretch:112%;letter-spacing:-.02em;font-size:clamp(21px,1.9vw,26px);line-height:1.15;color:var(--ink)}
+.tl-what p{margin:6px 0 0;font-size:16px;color:var(--ink-2)}
+.tl-now{display:inline-block;margin-left:10px;vertical-align:middle;font-size:12.5px;font-weight:600;color:var(--deep);background:var(--sens);padding:3px 8px;border-radius:3px}
+.path-sub{margin:56px 0 14px;font-size:15px;font-weight:700;font-stretch:112%;color:var(--ink)}
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.certs li{padding-block:14px;border-top:1px solid var(--rule)}
+.certs b{display:block;font-weight:600;color:var(--ink);font-size:16px}
+.certs span{font-size:14.5px;color:var(--ink-3)}
+.cv-row{margin:26px 0 0}
+.cv{display:inline-block;font-weight:600;font-size:15px;color:var(--prussian);text-decoration:none;border-bottom:2px solid var(--sens);padding-bottom:2px}
+.cv:hover{color:var(--ink);border-color:var(--prussian)}
+@media (max-width:700px){.tl-row{grid-template-columns:minmax(0,1fr);gap:6px}.certs{grid-template-columns:minmax(0,1fr)}}
+
+.pv-row{grid-template-columns:150px minmax(0,1fr);gap:18px}
+.pv-when{font-size:15px!important;font-weight:500;color:var(--ink-3)!important;font-variant-numeric:tabular-nums}
+.pv-certs{margin:0;padding-left:18px;display:grid;gap:6px}
+.pv-certs li{font-size:15.5px;color:var(--ink-2)}
+.pv-certs b{font-weight:600;color:var(--ink)}
+.pv-cv{font-weight:600;color:var(--prussian)}
+@media (max-width:640px){.pv-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -661,6 +687,7 @@ html.swarm .hero-goal .wf{--c:var(--sens)}
         <ul class="stack" aria-label="Core stack">
           <li class="blk" data-k="pop">Python</li><li class="blk" data-k="pop">AutoGen</li><li class="blk" data-k="pop">Ray Serve</li><li class="blk" data-k="pop">Kubernetes</li><li class="blk" data-k="pop">A2A</li><li class="blk" data-k="pop">APISIX</li><li class="blk" data-k="pop">Keycloak</li><li class="blk" data-k="pop">OpenFGA</li>
         </ul>
+        <p class="cv-row blk" data-k="pop"><a class="cv" href="resume.pdf" target="_blank" rel="noopener">Download my r&#233;sum&#233; (PDF)</a></p>
       </div>
       <figure class="hero-goal">
         <svg class="ill blk" data-k="fig" viewBox="0 0 440 450" role="img" aria-label="My trajectory: four systems built, three areas I am moving into, and a north star of autonomous agents that can be trusted at scale">
@@ -728,6 +755,13 @@ html.swarm .hero-goal .wf{--c:var(--sens)}
           <button class="trace blk" data-k="pop" type="button" data-open="a2a">A2A</button>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="path">
+    <div class="wrap sec-grid">
+      <header class="sec-head" data-unit="experience"><h2 class="sec-title blk" data-k="words">Experience and education</h2></header>
+      <div class="sec-body" id="pathBody" data-unit="experience and education"></div>
     </div>
   </section>
 

@@ -31,6 +31,7 @@ Not everyone wants the animated version. The **Professional view** switch at the
 | `universe.js` | 3D universe scene, dimension rooms, camera |
 | `intro.js` | Opening sequence and scroll-triggered swarm build |
 | `sound.js` | Audio playback and UI sound effects |
+| `resume.pdf` | Downloadable résumé, linked from the hero, footer and professional view |
 | `pro.js` | Professional view: a still, one-page version without animation |
 | `aura.mp3` | Background track |
 
